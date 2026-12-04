@@ -12,16 +12,13 @@ bk.resizeTo( 800, 600 )
 zombie = Image("zombie.png", game)
 zombie.resizeBy(-85)
 
-
 # create turkey image, resize(%) & set speed values
 turkey = Image("turkey.gif", game)
 turkey.resizeBy(-50)
 
-
 # create crosshair image, resize(%) & draw
 crosshair = Image("crosshair.png", game)
-crosshair.resizeBy(-70)
-
+crosshair.resizeBy(-85)
 
 # game loop
 
@@ -30,11 +27,10 @@ crosshair.resizeBy(-70)
     # draw background & crosshair
     
     # move zombie & turkey. Ensure bounce
-    
 
     # update game
     
-    # end of game loop
+# end of game loop
 
 # quit game
 
@@ -48,7 +44,3 @@ Lesson 3 Topics:
     game update (fps)
     quit the game
 '''
-
-
-
-

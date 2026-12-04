@@ -1,4 +1,4 @@
-# import game library
+# link game library to main
 from gamelib import *
 
 # create game variable: dimensions(w x h) and title
@@ -20,8 +20,7 @@ turkey.setSpeed(3,-45)
 
 # create crosshair image, resize(%) & draw
 crosshair = Image("crosshair.png", game)
-crosshair.resizeBy(-70)
-
+crosshair.resizeBy(-85)
 
 # game loop
 while not game.over:
@@ -34,19 +33,9 @@ while not game.over:
     zombie.move(True)
     turkey.move(True)
 
-    # update game
+    # update game with fps
     game.update(30)
-    # end of game loop
+# end of game loop
 
 # quit game
 game.quit()
-
-'''
-Lesson 3 Topics:
-    Make image move at a specified rate & direction: move( ), setSpeed(.. , ..)
-    Make image bounce off screen edges: move(True)
-    Game loop: while not game.over
-    Process inputs
-    game update (fps)
-    quit the game
-'''

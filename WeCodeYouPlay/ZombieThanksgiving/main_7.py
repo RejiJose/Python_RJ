@@ -1,5 +1,4 @@
 from gamelib import *
-
 game = Game( 800, 600, "Zombie Thanksgiving" )
 
 bk = Image("Zbk.jpg",game)
@@ -23,20 +22,24 @@ while not game.over:
     zombie.move(True)
     turkey.move(True)
 
-    if zombie.collidedWith( turkey  ):
-      x = randint(  100, 700  )
-      y = randint(  100, 500  )
+    if zombie.collidedWith( turkey ):
+      x = randint( 100, 700 )
+      y = randint( 100, 500 )
       turkey.moveTo( x, y )
+      # when bit by zombie, decrease turkey's health
       turkey.health -= 5
 
-    if mouse.collidedWith( zombie  ) and mouse.LeftClick:
-      x = randint(  100, 700  )
-      y = randint(  100, 500  )
+    if mouse.collidedWith( zombie ) and mouse.LeftClick:
+      x = randint( 100, 700 )
+      y = randint( 100, 500 )
       zombie.moveTo( x, y )
+      # when hit by mouse, increase zombie's damage and speed
       zombie.damage += 5
       zombie.speed += 2
 
     crosshair.moveTo(mouse.x, mouse.y)
+
+    # display turkey's health and zombie's damage values
     game.drawText( "Zombie Damage: " + str(zombie.damage), 10, 10)
     game.drawText( "Turkey Health: " + str(turkey.health), 10, 40)
  

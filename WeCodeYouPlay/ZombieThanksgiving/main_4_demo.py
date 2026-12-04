@@ -1,4 +1,4 @@
-# import game library
+# link game library to main
 from gamelib import *
 
 # create game variable: dimensions(w x h) and title
@@ -14,6 +14,7 @@ zombie.resizeBy(-85)
 zombie.setSpeed(2,60)
 # start zombie at random location
 
+
 # create turkey image, resize(%) & set speed values
 turkey = Image("turkey.gif", game)
 turkey.resizeBy(-50)
@@ -21,24 +22,28 @@ turkey.setSpeed(3,-45)
 
 # create crosshair image, resize(%) & draw
 crosshair = Image("crosshair.png", game)
-crosshair.resizeBy(-70)
+crosshair.resizeBy(-85)
+# move crosshair to specific location
+
 
 # game loop
 while not game.over:
     # process inputs
     game.processInput()
     # draw background & crosshair
-    bk.draw()    
-    crosshair.draw()
+    bk.draw()
+    #crosshair.draw()
     # move zombie & turkey. Ensure bounce
     zombie.move(True)
     turkey.move(True)
-
+    
+    # display mouse coordinates
+    
     # make crosshair follow mouse position
-
+    
     # update game
     game.update(30)
-    # end of game loop
+# end of game loop
 
 # quit game
 game.quit()
@@ -50,6 +55,5 @@ Lesson 4 Topics:
     Make crosshair image follow mouse position
     Start zombie at random location
 '''
-
 
 

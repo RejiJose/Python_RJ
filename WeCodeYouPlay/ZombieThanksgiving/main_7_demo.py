@@ -1,49 +1,76 @@
+# link game library to main
 from gamelib import *
 
+# create game variable: dimensions(w x h) and title
 game = Game( 800, 600, "Zombie Thanksgiving" )
 
+# create background image & resize to canvas dimensions
 bk = Image("Zbk.jpg",game)
-bk.resizeTo(800,600)
+bk.resizeTo( 800, 600 )
 
-zombie = Image("zombie.png",game)
-zombie.resizeBy(-90)
+# create zombie image, resize(%) & set speed values
+zombie = Image("zombie.png", game)
+zombie.resizeBy(-85)
 zombie.setSpeed(2,60)
+# start zombie at random location
+x = randint(  100, 700  )
+y = randint(  100, 500  )
+zombie.moveTo( x, y )
 
-turkey = Image("turkey.gif",game)
-turkey.resizeBy(-65)
+# create turkey image, resize(%) & set speed values
+turkey = Image("turkey.gif", game)
+turkey.resizeBy(-50)
 turkey.setSpeed(3,-45)
+# start turkey at random location
+x = randint(  100, 700  )
+y = randint(  100, 500  )
+turkey.moveTo( x, y )
 
-crosshair = Image("crosshair.png",game)
+# create crosshair image, resize(%) & draw
+crosshair = Image("crosshair.png", game)
 crosshair.resizeBy(-85)
 
+# game loop
 while not game.over:
+    # process inputs
     game.processInput()
-
+    # draw background
     bk.draw()
+    # move zombie & turkey. Ensure bounce
     zombie.move(True)
     turkey.move(True)
 
-    if zombie.collidedWith( turkey  ):
+    # if zombie bites turkey, move turkey to random location
+    if zombie.collidedWith( turkey ):
       x = randint(  100, 700  )
       y = randint(  100, 500  )
       turkey.moveTo( x, y )
-      turkey.health -= 5
+      # when bit by zombie, decrease turkey's health
 
-    if mouse.collidedWith( zombie  ) and mouse.LeftClick:
+    # if crosshair/mouse hits zombie and mouse is clicked, move zombie to random location
+    if crosshair.collidedWith( zombie ) and mouse.LeftClick:
       x = randint(  100, 700  )
       y = randint(  100, 500  )
       zombie.moveTo( x, y )
-      zombie.damage += 5
-      zombie.speed += 2
+      # when hit by mouse, increase zombie's damage and speed
 
+    # make crosshair follow mouse position
     crosshair.moveTo(mouse.x, mouse.y)
-    game.drawText( "Zombie Damage: " + str(zombie.damage), 10, 10)
-    game.drawText( "Turkey Health: " + str(turkey.health), 10, 40)
- 
+
+    # display turkey's health and zombie's damage values
+    
+
+    # update game
     game.update(30)
+    # end of game loop
+
+# quit game
 game.quit()
 
 '''
 Lesson 7 Topics:
+  Identify health and damage variables in gamelib
+  Increment damage & decrement health values
+  Displaying text using game.drawText()
     
 '''

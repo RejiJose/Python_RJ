@@ -1,4 +1,4 @@
-# import game library
+# link game library to main
 from gamelib import *
 
 # create game variable: dimensions(w x h) and title
@@ -21,16 +21,20 @@ zombie.moveTo( x, y )
 turkey = Image("turkey.gif", game)
 turkey.resizeBy(-50)
 turkey.setSpeed(3,-45)
+# start turkey at random location
+x = randint(  100, 700  )
+y = randint(  100, 500  )
+turkey.moveTo( x, y )
 
 # create crosshair image, resize(%) & draw
 crosshair = Image("crosshair.png", game)
-crosshair.resizeBy(-70)
+crosshair.resizeBy(-85)
 
 # game loop
 while not game.over:
     # process inputs
     game.processInput()
-    # draw background & crosshair
+    # draw background
     bk.draw()
     # move zombie & turkey. Ensure bounce
     zombie.move(True)
@@ -45,11 +49,3 @@ while not game.over:
 
 # quit game
 game.quit()
-
-'''
-Lesson 4 Topics:
-    Move object to given location: moveTo(x, y)
-    Get coordinates of mouse object
-    Make crosshair image follow mouse position
-    Start zombie at random location
-'''
