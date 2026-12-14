@@ -46,6 +46,7 @@ while not game.over:
       y = randint(  100, 500  )
       turkey.moveTo( x, y )
       # when bit by zombie, decrease turkey's health
+      turkey.health -= 5
 
     # if crosshair/mouse hits zombie and mouse is clicked, move zombie to random location
     if crosshair.collidedWith( zombie ) and mouse.LeftClick:
@@ -53,13 +54,17 @@ while not game.over:
       y = randint(  100, 500  )
       zombie.moveTo( x, y )
       # when hit by mouse, increase zombie's damage and speed
+      zombie.damage += 10
+      zombie.speed += 2
 
     # make crosshair follow mouse position
     crosshair.moveTo(mouse.x, mouse.y)
 
     # display turkey's health and zombie's damage values
+    #game.drawText(turkey.health, 100,20)
+    game.drawText("Turkey's Health: " + str(turkey.health), 100,10)
+    game.drawText("Zombie's Damage: " + str(zombie.damage), 100,30)
     
-
     # update game
     game.update(30)
     # end of game loop

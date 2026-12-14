@@ -1,3 +1,4 @@
+# Final Zombie Thanksgiving game code (no comments)
 from gamelib import *
 
 game = Game( 800, 600, "Zombie Thanksgiving" )
@@ -19,7 +20,7 @@ crosshair.resizeBy(-85)
 win = Image("youwin.png",game)
 lose = Image("youlose.png",game)
 
-gun = Sound("Gun2.wav",0)
+gun = Sound("Gun.wav",0)
 gobble = Sound("TurkeyGobble.wav",1)
 die = Sound("ZombieDie.wav",2)
 
@@ -29,20 +30,21 @@ while not game.over:
     bk.draw()
     zombie.move(True)
     turkey.move(True)
+    crosshair.moveTo(mouse.x, mouse.y)
 
     if mouse.LeftClick:
       gun.play()
 
-    if zombie.collidedWith( turkey  ):
-      x = randint(  100, 700  )
-      y = randint(  100, 500  )
+    if zombie.collidedWith( turkey ):
+      x = randint( 100, 700 )
+      y = randint( 100, 500 )
       turkey.moveTo( x, y )
       turkey.health -= 5
       gobble.play()
 
-    if mouse.collidedWith( zombie  ) and mouse.LeftClick:
-      x = randint(  100, 700  )
-      y = randint(  100, 500  )
+    if mouse.collidedWith( zombie ) and mouse.LeftClick:
+      x = randint( 100, 700 )
+      y = randint( 100, 500 )
       zombie.moveTo( x, y )
       zombie.damage += 5
       zombie.speed += 2
@@ -55,8 +57,7 @@ while not game.over:
     if zombie.damage >= 100:
         game.over = True
         win.draw()
-
-    crosshair.moveTo(mouse.x, mouse.y)
+    
     game.drawText( "Zombie Damage: " + str(zombie.damage), 10, 10)
     game.drawText( "Turkey Health: " + str(turkey.health), 10, 40)
  
