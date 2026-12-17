@@ -5,7 +5,7 @@ from gamelib import *
 game = Game(800,600,"Flappy Bird")
 
 # Create background image variable
-day = Image("./images/day.png",game)
+day = Image("images/day.png",game)
 # resize background to game dimensions
 day.resizeTo(game.width, game.height)
 # set bg variable to game background
