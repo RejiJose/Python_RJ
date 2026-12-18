@@ -4,12 +4,16 @@ from gamelib import *
 # create game variable with window dimensions(w x h) and game title
 game = Game(800,600,"Flappy Bird")
 
-# Create background image variable
+# Create background image, resize it and set as background
 day = Image("images/day.png",game)
-# resize background to game dimensions
 day.resizeTo(game.width, game.height)
-# set bg variable to game background
 game.setBackground( day )
+
+# create bird animation
+
+# create bar animation, resize and position object
+
+# create rings animation and position object
 
 # game loop
 while not game.over:
@@ -18,11 +22,14 @@ while not game.over:
   # scroll background moving left at a speed of 4
   game.scrollBackground("left",4)
   
+  # draw animations for bird, bar, ring
+
+
   game.update(30)
 game.quit()
 
 '''
 Lesson 11 Topics:
-    Adding Animations
-    Setting & scrolling backgrounds
+    Adding Animations: changing parameters & frame rate(speed)
+    Positioning objects on screen
 '''

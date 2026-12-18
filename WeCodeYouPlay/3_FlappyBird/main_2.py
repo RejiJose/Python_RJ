@@ -1,6 +1,10 @@
+# link game library to main
 from gamelib import *
 
+# create game variable with window dimensions(w x h) and game title
 game = Game(800,600,"Flappy Bird")
+
+# Create background image, resize it and set as background
 day = Image("images/day.png",game)
 day.resizeTo(game.width, game.height)
 game.setBackground( day )
@@ -17,16 +21,17 @@ bar.y = game.height - 50
 rings = Animation("images/ring2.png", 64, game, 512/8, 512/8 )
 rings.x = 500
 
-
+# game loop
 while not game.over:
   game.processInput()
 
-  # scroll bg
+  # scroll background moving left at a speed of 4
   game.scrollBackground("left",4)
-  # draw animations
+  
+  # draw animations for bird, bar, ring
   bird.draw()
   bar.draw()
   rings.draw()
-  
+
   game.update(30)
 game.quit()
